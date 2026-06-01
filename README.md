@@ -4,7 +4,9 @@
 
 **An existence/strategy audit for a portfolio of published Claude Code skills, plugin bundles, or adjacent repos — answering the one question the other portfolio skills never ask: _should each of these exist at all?_**
 
-It renders a per-artifact **KEEP / CONSOLIDATE / KILL / PIVOT** verdict, backed by an existence-pinned adversarial panel, **web-verified differentiation** against competitor/external tools ("is this a skin on a solved problem?"), and redundancy / maintenance-cost / coherence analysis.
+It renders a per-artifact **KEEP / CONSOLIDATE / KILL / PIVOT** verdict — each with a concrete **Recommended Fix** — backed by an existence-pinned adversarial panel, **web-verified differentiation** against competitor/external tools ("is this a skin on a solved problem?"), and redundancy / maintenance-cost / coherence analysis.
+
+> 🙏 **Built on [agent-review-panel](https://github.com/wan-huiyan/agent-review-panel).** This skill is a specialization of that engine for the existence axis — see [Built on agent-review-panel](#built-on-agent-review-panel) below.
 
 ## The question it answers (and the ones it doesn't)
 
@@ -72,6 +74,8 @@ The verdict vocabulary — decisive, not hedged:
 | **KILL** | Should not exist; a better tool or a one-liner makes it unnecessary. |
 | **PIVOT** | Has a reason to exist but is aimed wrong; reframe / refocus / rename / re-scope. |
 
+**Recommended Fix per verdict (v1.1)** — a verdict you can't act on is half a deliverable. Every non-KEEP verdict (and any KEEP with a hardening action) ships a fix block: ordered **steps** (commands/files, not "consolidate it"), the **executor** (this skill is recommendation-only, so it names who runs it — `skill-portfolio-audit` / `skill-sync` / `git`/`gh` / manual), the **blast radius** (cross-repo citations, install paths, dependents that could break), an **effort** estimate, and a **verification** check that proves the fix landed. The consolidation plan sequences these across the portfolio — cheapest-safest first, anything dependent-breaking gated behind its verification.
+
 …and the disciplines that make a verdict trustworthy rather than a vibe:
 
 - **Web-verified differentiation** — every "this is unique" / "this is just X" claim is checked against the *current* feature set of the real competitor tool, never asserted from a model's stale memory. *This is where most existence verdicts are won or lost.*
@@ -111,6 +115,17 @@ The skill is **read-only / recommendation**: it renders verdicts and a plan; it 
 
 </details>
 
+## Built on agent-review-panel
+
+This skill stands on [**agent-review-panel**](https://github.com/wan-huiyan/agent-review-panel) — it is a *specialization* of that engine, not a from-scratch build. What it inherits:
+
+- **The adversarial panel pipeline** — independent review → private reflection → debate rounds → completeness audit → claim/severity verification → supreme judge, with sycophancy/groupthink detection.
+- **The persona system** — agreement intensities + per-persona reasoning strategies (systematic enumeration, backward reasoning, adversarial simulation, …).
+- **The Live-State Claim Discipline** — agent-review-panel's rule that a claim about live/external reality needs live evidence, that consensus over the same source doesn't compound to verified, and that a finding promotable by one cheap check must be verified first. This skill ports it directly into **discipline D1 (web-verified differentiation)** and the competitive fact-check phase.
+- **The Fix Recommendation card** — the v1.1 Recommended-Fix block here mirrors agent-review-panel's per-finding fix output (steps + blast radius + effort + verification).
+
+What this skill adds on top: the **existence axis** itself — the KEEP/CONSOLIDATE/KILL/PIVOT verdict vocabulary, the differentiation-grounding pre-step, the five existence personas, and the public-vs-private / revealed-preference reframes. If you want a general-purpose multi-perspective review (code, plans, docs), use agent-review-panel directly.
+
 ## Related skills
 
 - [`skill-portfolio-audit`](https://github.com/wan-huiyan/skill-portfolio-audit) — quality pass across many skills (READMEs, badges, factual errors) — and implements the fixes.
@@ -120,6 +135,7 @@ The skill is **read-only / recommendation**: it renders verdicts and a plan; it 
 
 ## Version history
 
+- **1.1.0** (2026-06-01) — Added a **Recommended Fix** block per verdict (steps · executor · blast radius · effort · verification) and sequenced consolidation plan. Documented the **agent-review-panel** lineage and credit.
 - **1.0.0** (2026-06-01) — Initial release. Existence-pinned 5-reviewer panel + web-verified differentiation + forced per-artifact verdict table; bundled reusable Workflow template; seven disciplines distilled from a real four-artifact portfolio review.
 
 ## License

@@ -19,12 +19,21 @@ description: >
   (ecosystem-audit), scoring one skill's structural quality (schliff), syncing installed skills with
   their repos (skill-sync), or building/publishing a brand-new skill (skill-creator).
 author: wan-huiyan
-version: 1.0.0
+version: 1.1.0
 date: 2026-06-01
 last_verified: 2026-06-01
 ---
 
 # Skill Portfolio Existence Review
+
+> **Built on [agent-review-panel](https://github.com/wan-huiyan/agent-review-panel).** This skill is a
+> specialization of that engine: it reuses the adversarial panel architecture (independent review →
+> debate → completeness audit → verification → supreme judge), the persona + agreement-intensity +
+> reasoning-strategy system, and the sycophancy/groupthink checks — and it adapts agent-review-panel's
+> **Live-State Claim Discipline** (declarative vs. documentation; consensus-doesn't-compound;
+> pre-promotion falsification) into discipline **D1, web-verified differentiation**. The existence-
+> specific contributions here are the KEEP/CONSOLIDATE/KILL/PIVOT verdict vocabulary, the
+> differentiation-grounding pre-step, and the five existence personas.
 
 ## The one question this skill answers
 
@@ -171,10 +180,33 @@ These are what separate a real existence verdict from a vibe. Full detail + work
 **Headline verdict + existence-coherence score (0–10)**
 ## Verdict table  (artifact | verdict | confidence | one line)
 ## How the panel voted  (round-0 matrix → judge)
-## Per-artifact verdicts  (reasoning pinned to existence + key action)
-## Portfolio consolidation plan
+## Per-artifact verdicts  (reasoning pinned to existence + key action + Recommended Fix)
+## Portfolio consolidation plan  (sequenced, with executor + verification per step)
 ## Why you can trust this  (fact-check reversals + limitations)
 ```
 
-This skill is read-only / recommendation: it renders verdicts and a plan, it does not implement the
-consolidations (that's a follow-up the user can run with `skill-portfolio-audit` / `skill-sync` / git).
+### Recommended Fix per verdict (v1.1)
+
+A verdict the user can't act on is half a deliverable. Every non-KEEP verdict (and any KEEP that
+carries a hardening action) MUST ship a **Recommended Fix** block so the user knows *exactly* what to
+do, what it risks, and how to confirm it worked:
+
+- **steps** — the concrete, ordered actions (not "consolidate it" but "1. confirm single-plugin
+  install resolves; 2. `gh repo edit … ` / delete the duplicate marketplace; 3. update the citation in
+  `<file:line>`").
+- **executor** — *who runs it.* This skill is recommendation-only; name the tool/skill/manual path that
+  actually performs the fix (`skill-portfolio-audit` for quality edits, `skill-sync` for repo↔local
+  drift, `git`/`gh` for repo ops, manual for a marketplace retire).
+- **blast_radius** — what else it touches and what could break (cross-repo citations, install paths,
+  dependents, open PRs). This is where a careless CONSOLIDATE/KILL bites.
+- **effort** — S / M / L, so the user can sequence.
+- **verification** — the single check that proves the fix landed (e.g., "marketplace install still
+  resolves", "the cited URL still 200s", "CI green"). Mirrors the disciplines: don't claim done unverified.
+
+Per-verdict fix patterns + worked examples are in `references/method.md` (§7). The Portfolio
+Consolidation Plan orders these fixes across the whole portfolio (cheapest-safest first; anything that
+could break a dependent gated behind its verification).
+
+This skill is **read-only / recommendation**: it renders verdicts, a per-finding Recommended Fix, and a
+sequenced plan — it does **not** implement the changes. Each fix names its executor so the handoff is
+explicit (`skill-portfolio-audit` / `skill-sync` / `git` / manual).

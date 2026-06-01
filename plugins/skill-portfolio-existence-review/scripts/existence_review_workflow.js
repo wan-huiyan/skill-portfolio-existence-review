@@ -172,10 +172,21 @@ const JUDGE_SCHEMA = {
       type: 'array', minItems: N, maxItems: N,
       items: {
         type: 'object', additionalProperties: false,
-        required: ['artifact', 'verdict', 'confidence', 'one_line', 'reasoning', 'key_action'],
+        required: ['artifact', 'verdict', 'confidence', 'one_line', 'reasoning', 'key_action', 'remediation'],
         properties: {
           artifact: { type: 'string' }, verdict: { type: 'string', enum: ENUM }, confidence: { type: 'string', enum: ['high', 'medium', 'low'] },
           one_line: { type: 'string' }, reasoning: { type: 'string' }, key_action: { type: 'string' },
+          remediation: {
+            type: 'object', additionalProperties: false,
+            required: ['steps', 'executor', 'blast_radius', 'effort', 'verification'],
+            properties: {
+              steps: { type: 'array', items: { type: 'string' }, description: 'ordered concrete actions (commands/files), not "consolidate it"' },
+              executor: { type: 'string', description: 'who runs it: skill-portfolio-audit | skill-sync | git/gh | manual | none (KEEP w/ no action)' },
+              blast_radius: { type: 'string', description: 'what else it touches / could break (citations, installs, dependents, open PRs)' },
+              effort: { type: 'string', enum: ['S', 'M', 'L', 'none'] },
+              verification: { type: 'string', description: 'the single read-only check that proves the fix landed' },
+            },
+          },
         },
       },
     },
@@ -186,7 +197,7 @@ const JUDGE_SCHEMA = {
   },
 }
 const judge = await agent(
-  `You are the Supreme Judge of the existence-review panel. Arbitrate into a decisive per-artifact verdict table. The user explicitly invited KILL verdicts — do NOT default to "everything is fine"; if evidence supports KILL/CONSOLIDATE/PIVOT, say so plainly. But do not manufacture drama: where daily use or VERIFIED differentiation justifies KEEP, say KEEP with confidence.\n\n${CONTEXT}\n\nROUND-0 MATRIX + TAKES:\n${digest}\n\nDEBATE (changes/holds/groupthink/new points):\n${JSON.stringify(debate, null, 1)}\n\nCOMPLETENESS AUDIT:\n${JSON.stringify(audit, null, 1)}\n\nCOMPETITIVE FACT-CHECK (verified external reality — OVERRIDES any reviewer claim made from memory):\n${JSON.stringify(factcheck, null, 1)}\n\nRULES: weight the fact-check over reviewer assertions on any conflict; honour asymmetric emphasis (the un-sunk artifact's decision is the centrepiece); preserve dissent rather than averaging it away; for daily-used artifacts rule on coupling, not existence.`,
+  `You are the Supreme Judge of the existence-review panel. Arbitrate into a decisive per-artifact verdict table. The user explicitly invited KILL verdicts — do NOT default to "everything is fine"; if evidence supports KILL/CONSOLIDATE/PIVOT, say so plainly. But do not manufacture drama: where daily use or VERIFIED differentiation justifies KEEP, say KEEP with confidence.\n\n${CONTEXT}\n\nROUND-0 MATRIX + TAKES:\n${digest}\n\nDEBATE (changes/holds/groupthink/new points):\n${JSON.stringify(debate, null, 1)}\n\nCOMPLETENESS AUDIT:\n${JSON.stringify(audit, null, 1)}\n\nCOMPETITIVE FACT-CHECK (verified external reality — OVERRIDES any reviewer claim made from memory):\n${JSON.stringify(factcheck, null, 1)}\n\nRULES: weight the fact-check over reviewer assertions on any conflict; honour asymmetric emphasis (the un-sunk artifact's decision is the centrepiece); preserve dissent rather than averaging it away; for daily-used artifacts rule on coupling, not existence.\n\nFor EVERY artifact, fill the remediation block so the user can act: concrete ordered steps (commands/files, not "consolidate it"), the executor (this skill is recommendation-only — name who runs it: skill-portfolio-audit / skill-sync / git-gh / manual / none), the blast radius (cross-repo citations, install paths, dependents that could break), an effort estimate, and a single read-only verification check that proves the fix landed. A KEEP with no action uses executor "none" / effort "none". Then make consolidation_plan the per-artifact fixes SEQUENCED across the portfolio — cheapest-safest first, any dependent-breaking fix gated behind its verification.`,
   { label: 'supreme-judge', phase: 'Judge', schema: JUDGE_SCHEMA },
 )
 

@@ -1,5 +1,12 @@
 # Method: personas, schema, disciplines, report template
 
+> **Lineage — built on [agent-review-panel](https://github.com/wan-huiyan/agent-review-panel).** The
+> panel pipeline below (independent review → debate → completeness audit → verification → supreme
+> judge), the persona/agreement-intensity/reasoning-strategy system, and the sycophancy/groupthink
+> checks are agent-review-panel's. Discipline D1 (web-verified differentiation) is a port of that
+> skill's **Live-State Claim Discipline**, and the Recommended-Fix block (§7) mirrors its
+> "Fix Recommendation" card. This skill specializes that engine to the existence axis.
+
 Table of contents:
 1. The five existence personas (reviewer prompts + reasoning strategies)
 2. Verdict schema (structured output)
@@ -7,6 +14,7 @@ Table of contents:
 4. Judge prompt skeleton
 5. Report template
 6. Worked end-to-end example (the review this skill was distilled from)
+7. Recommended-Fix patterns per verdict (v1.1)
 
 ---
 
@@ -61,7 +69,16 @@ Judge (Phase 5):
   "headline_verdict": "3-5 sentences",
   "existence_coherence_score": 0,
   "per_artifact": [
-    { "artifact": "", "verdict": "", "confidence": "", "one_line": "", "reasoning": "", "key_action": "" }
+    {
+      "artifact": "", "verdict": "", "confidence": "", "one_line": "", "reasoning": "", "key_action": "",
+      "remediation": {
+        "steps": ["ordered concrete actions — commands/files, not 'consolidate it'"],
+        "executor": "who runs it: skill-portfolio-audit | skill-sync | git/gh | manual | none",
+        "blast_radius": "what else it touches / could break (citations, installs, dependents, open PRs)",
+        "effort": "S | M | L",
+        "verification": "the single check that proves the fix landed"
+      }
+    }
   ],
   "highest_value_decision": "detailed keep/pivot/kill call with the minimum bar that would justify it",
   "consolidation_plan": ["concrete portfolio-level restructure steps"],
@@ -149,8 +166,11 @@ own earlier read before asserting *what* changed or attributing intent to it. (S
 ### {artifact} — {VERDICT} (confidence)
 {reasoning pinned to existence} · **Action:** {single most important next step}
 
+**Recommended fix** *(non-KEEP, or KEEP with a hardening action)*
+1. {step} 2. {step} … · **Executor:** {tool/skill/manual} · **Blast radius:** {what could break} · **Effort:** {S/M/L} · **Verify:** {the check that proves it landed}
+
 ## Portfolio consolidation plan
-{concrete restructure steps}
+{the per-artifact fixes above, SEQUENCED across the portfolio: cheapest-safest first; anything that could break a dependent gated behind its Verify check. Each line: step · executor · verify.}
 
 ## Why you can trust this
 {fact-check reversals: claims the verification killed/confirmed} · {limitation: shared base model}
@@ -182,3 +202,49 @@ A four-artifact review (three published skill repos + one in-progress dashboard 
 
 The lesson encoded across all four: the verdict is only as good as the facts under it — ground the
 differentiation before the panel opines, and let independent verification overrule consensus.
+
+---
+
+## 7. Recommended-Fix patterns per verdict (v1.1)
+
+A verdict without an actionable fix is half a deliverable. Each verdict type has a characteristic
+remediation shape. Fill the judge's `remediation` block per artifact using these as scaffolding — and
+always end with a **verification** check (a verdict's fix is not "done" until a read-only probe
+confirms it, mirroring D5).
+
+### KEEP → usually no fix; sometimes a hardening action
+If the panel haircut confidence for a coupling/drift seam, emit a small hardening fix, not a no-op.
+- *Worked example:* daily-driver skill KEEP, but its inlined taxonomy can silently drift from the
+  source. **Fix:** 1. add a lint/CI gate (`two-way-invariant-marker-for-doc-lint`) asserting the
+  inlined table matches the canonical source. **Executor:** manual + CI. **Blast radius:** none (additive).
+  **Effort:** S. **Verify:** the gate fails on a deliberately-drifted copy.
+
+### CONSOLIDATE → merge/absorb or collapse a duplicate surface — without breaking dependents
+The danger is a cross-repo citation or install path that the "redundant" artifact was secretly
+load-bearing for. Check dependents BEFORE retiring anything.
+- *Worked example:* skill duplicated in two marketplaces. **Fix:** 1. confirm single-plugin install
+  resolves from the surviving marketplace; 2. retire the duplicate marketplace publication (keep the
+  repo — a `session-handoff` citation links it); 3. update any README/marketplace cross-links.
+  **Executor:** `git`/`gh` + manual marketplace edit. **Blast radius:** the cross-repo citation + anyone
+  installing from the retired marketplace. **Effort:** M. **Verify:** `gh api …/contents/marketplace.json`
+  resolves the surviving one AND the cited URL still 200s.
+
+### KILL → deprecate/archive, don't just `rm` — leave a redirect and check for dependents
+- *Worked example:* a skill made obsolete by a free incumbent. **Fix:** 1. grep the portfolio for
+  importers/citations; 2. archive the repo (or add a deprecation README pointing at the replacement);
+  3. remove it from any aggregating marketplace. **Executor:** `gh repo archive` + manual. **Blast
+  radius:** dependents + existing installs (they keep working but go stale). **Effort:** S–M. **Verify:**
+  no remaining repo references it; the marketplace no longer lists it.
+
+### PIVOT → reframe/rename/re-scope, with the minimum bar that justifies the new framing
+- *Worked example:* bundle whose name no longer matches its contents. **Fix:** 1. split the off-axis
+  sub-track into its own correctly-named bundle; 2. rewrite the umbrella description to the remaining
+  scope; 3. regenerate the plugin count FROM the tree so manifests can't drift. **Executor:** `git`/`gh`
+  + `skill-portfolio-audit` for the doc rewrite. **Blast radius:** install paths for the moved plugins;
+  the umbrella's existing users. **Effort:** L. **Verify:** both marketplaces resolve; counts match the
+  tree; moved plugins install from the new home.
+
+### Sequencing into the Portfolio Consolidation Plan
+Order all per-artifact fixes cheapest-safest first. Put any fix whose blast radius includes a dependent
+AFTER the dependent's own fix, and gate it behind its Verify check. Never sequence a KILL before you've
+confirmed (its Verify) that nothing still cites it.
