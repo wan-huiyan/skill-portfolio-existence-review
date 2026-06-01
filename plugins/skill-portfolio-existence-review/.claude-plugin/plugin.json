@@ -1,0 +1,20 @@
+{
+  "name": "skill-portfolio-existence-review",
+  "description": "Existence/strategy audit for a portfolio of published Claude Code skills, plugin bundles, or adjacent repos — should each exist at all? Per-artifact KEEP / CONSOLIDATE / KILL / PIVOT verdicts from an existence-pinned adversarial panel with web-verified differentiation against competitor tools and redundancy / maintenance / coherence analysis. The strategy axis the sibling skills skip: quality (skill-portfolio-audit), placement (skill-portfolio-repo-placement-scan), usage (ecosystem-audit).",
+  "version": "1.0.0",
+  "author": {
+    "name": "Huiyan Wan"
+  },
+  "repository": "https://github.com/wan-huiyan/skill-portfolio-existence-review",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "claude-code-skill",
+    "skill-portfolio",
+    "existence-review",
+    "redundancy-audit",
+    "differentiation",
+    "adversarial-panel",
+    "consolidation"
+  ]
+}
