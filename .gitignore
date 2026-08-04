@@ -1,0 +1,15 @@
+# Python — this repo carries scripts/check_skill_descriptions.py and
+# scripts/score_trigger_coverage.py. The node tests spawn them as subprocesses, which
+# leaves nothing behind; importing them (the natural way to reuse their frontmatter
+# parsing) can drop a bytecode cache next to the sources, and until this file existed
+# the repo had nothing ignoring it. Upstream context-police ships the same guard
+# beside the same script.
+__pycache__/
+*.py[cod]
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS
+.DS_Store
