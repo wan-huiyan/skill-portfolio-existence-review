@@ -54,6 +54,58 @@ test('SKILL.md has a non-empty description and the four verdict tokens', () => {
   }
 });
 
+// --- description-parity gate -------------------------------------------------------
+// The version/name gates above existed; nothing gated DESCRIPTIONS, so the four
+// published surfaces could drift apart silently — which is exactly what the 1.1.1
+// description trim caused (SKILL.md dropped "existence-pinned" and the "the one
+// question the other portfolio skills never ask" framing to get under the 1,536-char
+// listing cap; the manifests and README did not, because they have no such cap).
+//
+// Deliberately NOT asserted: byte-equality between SKILL.md and the manifests. Those
+// surfaces have different budgets and different audiences, so forcing them identical
+// would push README prose through a cap that does not apply to it. What IS asserted is
+// the set of invariants that should genuinely never drift.
+const README = readFileSync(join(ROOT, 'README.md'), 'utf8');
+const SKILL_DESC = (fm[1].match(/^description:\s*[|>]\s*\n((?:[ \t]+.*\n?)*)/m) || [])[1] || '';
+const skillDesc = SKILL_DESC.split('\n').map((l) => l.trim()).filter(Boolean).join(' ');
+
+test('plugin.json and marketplace.json advertise byte-identical descriptions', () => {
+  assert.equal(
+    plugin.description,
+    mpPlugin.description,
+    'the plugin manifest and the marketplace entry describe the same artifact to the same audience; they must not drift',
+  );
+});
+
+test('the marketplace/plugin description fits the skill-listing cap', () => {
+  // 1536 = skillListingMaxDescChars, the same constant scripts/check_skill_descriptions.py
+  // gates SKILL.md on. A manifest description longer than this cannot be shown in full anywhere.
+  assert.ok(
+    plugin.description.length <= 1536,
+    `plugin.json description is ${plugin.description.length} chars, past the 1536-char listing cap`,
+  );
+});
+
+test('every published surface still carries the load-bearing claim vocabulary', () => {
+  // These are the claims the product IS. A surface that loses one has drifted, whatever
+  // its wording. Checked case-insensitively so SKILL.md's "WEB-VERIFIED" and the
+  // README's "web-verified" both count.
+  const surfaces = [
+    ['SKILL.md description', skillDesc],
+    ['plugin.json description', plugin.description],
+    ['marketplace.json description', mpPlugin.description],
+    ['package.json description', pkg.description],
+    ['README lead', README.slice(0, README.indexOf('## The question it answers'))],
+  ];
+  for (const [label, text] of surfaces) {
+    assert.ok(text && text.length > 80, `${label} is missing or too short to be a real description`);
+    for (const tok of ['KEEP', 'CONSOLIDATE', 'KILL', 'PIVOT']) {
+      assert.ok(text.includes(tok), `${label} no longer names the ${tok} verdict`);
+    }
+    assert.match(text, /web-verified/i, `${label} no longer claims web-verified differentiation`);
+  }
+});
+
 test('bundled method reference and workflow template are present', () => {
   assert.ok(readFileSync(join(PLUGIN_DIR, 'references', 'method.md'), 'utf8').length > 200, 'references/method.md present');
   assert.ok(readFileSync(join(PLUGIN_DIR, 'scripts', 'existence_review_workflow.js'), 'utf8').includes('export const meta'), 'workflow template present');

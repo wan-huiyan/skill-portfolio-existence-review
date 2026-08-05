@@ -2,24 +2,23 @@
 name: skill-portfolio-existence-review
 description: >
   Run an existence/strategy audit on a portfolio of the user's PUBLISHED Claude Code skills,
-  plugin bundles, or adjacent repos (including non-skill tools like dashboards/CLIs) — answering
-  the one question the other portfolio skills never ask: *should each of these exist at all?*
-  Produces a per-artifact KEEP / CONSOLIDATE / KILL / PIVOT verdict backed by an existence-pinned
-  adversarial panel, WEB-VERIFIED differentiation against competitor/external tools ("is this a
-  skin on a solved problem?"), and redundancy / maintenance-cost / coherence analysis. USE THIS
+  plugin bundles, or adjacent repos and non-skill tools (dashboards, CLIs) — *should each of these
+  exist at all?* Produces a per-artifact KEEP / CONSOLIDATE / KILL / PIVOT verdict from an
+  adversarial panel, with WEB-VERIFIED differentiation against competitor/external tools ("is this
+  a skin on a solved problem?") plus redundancy / maintenance-cost / coherence analysis. USE
   WHENEVER the user asks "do my published skills/repos make sense to exist", "should I keep / kill /
-  merge this skill", "is my tool redundant with X" or "is it just a reskin of an existing tool",
+  merge this skill", "is my tool redundant with X", "is it just a reskin of an existing tool",
   "audit my skill portfolio strategically", "which of these repos earn their keep", "should I keep
   building this", "is there real differentiation here", "are any of my skills pointless", or wants a
-  kill/consolidate decision across several published artifacts — even if they never say the word
-  "existence". Especially reach for it when the user is deciding whether to START or KEEP BUILDING
-  something, or suspects overlap between their own repos or with the wider ecosystem. Do NOT use for
-  polishing READMEs/badges/versions or fixing factual errors (use skill-portfolio-audit), deciding
-  which repo a skill belongs in (skill-portfolio-repo-placement-scan), finding unused/dormant skills
-  (ecosystem-audit), scoring one skill's structural quality (schliff), syncing installed skills with
-  their repos (skill-sync), or building/publishing a brand-new skill (skill-creator).
+  kill/consolidate decision across several published artifacts — even if they never say "existence".
+  Especially reach for it when deciding whether to START or KEEP BUILDING something, or when they
+  suspect overlap between their own repos or with the wider ecosystem. NOT for: polishing
+  READMEs/badges/versions or fixing factual errors (skill-portfolio-audit); deciding which repo a
+  skill belongs in (skill-portfolio-repo-placement-scan); finding unused/dormant skills
+  (ecosystem-audit); scoring one skill's structural quality (schliff); syncing installed skills with
+  their repos (skill-sync); building/publishing a brand-new skill (skill-creator).
 author: wan-huiyan
-version: 1.1.0
+version: 1.1.1
 date: 2026-06-01
 last_verified: 2026-06-01
 ---

@@ -1,6 +1,6 @@
 {
   "name": "skill-portfolio-existence-review",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Existence/strategy audit for a portfolio of published Claude Code skills/repos — should each exist at all? Per-artifact KEEP / CONSOLIDATE / KILL / PIVOT verdicts from an existence-pinned adversarial panel with web-verified differentiation.",
   "scripts": {
