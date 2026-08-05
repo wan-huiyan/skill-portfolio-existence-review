@@ -55,7 +55,7 @@ test('SKILL.md has a non-empty description and the four verdict tokens', () => {
 });
 
 // --- description-parity gate -------------------------------------------------------
-// The version/name gates above existed; nothing gated DESCRIPTIONS, so the four
+// The version/name gates above existed; nothing gated DESCRIPTIONS, so the six
 // published surfaces could drift apart silently — which is exactly what the 1.1.1
 // description trim caused (SKILL.md dropped "existence-pinned" and the "the one
 // question the other portfolio skills never ask" framing to get under the 1,536-char
@@ -93,7 +93,11 @@ test('every published surface still carries the load-bearing claim vocabulary', 
   const surfaces = [
     ['SKILL.md description', skillDesc],
     ['plugin.json description', plugin.description],
-    ['marketplace.json description', mpPlugin.description],
+    ['marketplace.json plugin-entry description', mpPlugin.description],
+    // The marketplace's own top-level description is a SIXTH published surface carrying
+    // the same load-bearing claims. It was unguarded until this line existed: dropping
+    // "web-verified" from it left the whole suite green.
+    ['marketplace.json top-level description', marketplace.description],
     ['package.json description', pkg.description],
     ['README lead', README.slice(0, README.indexOf('## The question it answers'))],
   ];

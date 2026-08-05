@@ -24,9 +24,9 @@ import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const GATE = join(ROOT, 'scripts', 'check_skill_descriptions.py');
 
-// Pinned digest of upstream wan-huiyan/context-police@4dc1a62
+// Pinned digest of upstream wan-huiyan/context-police@eedad0f (version 2.2.1)
 // scripts/check_skill_descriptions.py, before the local vendoring note was inserted.
-const UPSTREAM_SHA256 = '941228f39bbd4ed73e586f772cc6ad2c1b1f298a3d077b239f6a850cccd85157';
+const UPSTREAM_SHA256 = 'f210ccd2feb4a3f76289e078bdc5621919ca657026f3d86cc5d7cb1201985fb0';
 
 const OPEN = '--8<-- vendoring note (local addition; stripped before the parity hash) --8<--\n';
 const CLOSE = '--8<-- end vendoring note --8<--\n\n';
