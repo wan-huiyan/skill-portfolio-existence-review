@@ -18,8 +18,8 @@ description: >
   (ecosystem-audit); scoring one skill's structural quality (schliff); syncing installed skills with
   their repos (skill-sync); building/publishing a brand-new skill (skill-creator).
 author: wan-huiyan
-version: 1.1.1
-date: 2026-06-01
+version: 1.1.2
+date: 2026-08-05
 last_verified: 2026-06-01
 ---
 
