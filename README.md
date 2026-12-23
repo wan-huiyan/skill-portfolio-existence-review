@@ -1,5 +1,3 @@
-# skill-portfolio-existence-review
-
 > **This repo is retired. The skill now lives in [agent-review-panel](https://github.com/wan-huiyan/agent-review-panel/tree/main/skills/skill-portfolio-existence-review), inside the `roundtable` plugin.**
 > The new copy covers any set of projects, launches at most 9 agents and works without the optional specialist agent type.
 >
@@ -9,6 +7,8 @@
 > ```
 >
 > Installed from this repo before? Remove the old copy so the two do not both answer: `claude plugin uninstall skill-portfolio-existence-review@wan-huiyan-skill-portfolio-existence-review`, or delete `~/.claude/skills/skill-portfolio-existence-review` if you cloned it.
+
+# skill-portfolio-existence-review
 
 [![Tests](https://github.com/wan-huiyan/skill-portfolio-existence-review/actions/workflows/test.yml/badge.svg)](https://github.com/wan-huiyan/skill-portfolio-existence-review/actions/workflows/test.yml) [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-orange)](https://claude.com/claude-code) [![license](https://img.shields.io/github/license/wan-huiyan/skill-portfolio-existence-review)](LICENSE)
 
