@@ -1,3 +1,13 @@
+> **This repo is retired. The skill now lives in [agent-review-panel](https://github.com/wan-huiyan/agent-review-panel/tree/main/skills/skill-portfolio-existence-review), inside the `roundtable` plugin.**
+> The new copy covers any set of projects, launches at most 9 agents and works without the optional specialist agent type.
+>
+> ```bash
+> claude plugin marketplace add wan-huiyan/agent-review-panel
+> claude plugin install roundtable@agent-review-panel
+> ```
+>
+> Installed from this repo before? Remove the old copy so the two do not both answer: `claude plugin uninstall skill-portfolio-existence-review@wan-huiyan-skill-portfolio-existence-review`, or delete `~/.claude/skills/skill-portfolio-existence-review` if you cloned it.
+
 # skill-portfolio-existence-review
 
 [![Tests](https://github.com/wan-huiyan/skill-portfolio-existence-review/actions/workflows/test.yml/badge.svg)](https://github.com/wan-huiyan/skill-portfolio-existence-review/actions/workflows/test.yml) [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-orange)](https://claude.com/claude-code) [![license](https://img.shields.io/github/license/wan-huiyan/skill-portfolio-existence-review)](LICENSE)
@@ -16,9 +26,9 @@ Most "audit my skills" tooling grades *quality*, *placement*, or *usage*. None a
 |---|---|---|
 | **Should this exist at all? Is it redundant / a reskin / worth my time?** | **skill-portfolio-existence-review** | — |
 | Is each skill *well-built*? (READMEs, badges, factual errors) — and fix them | [`skill-portfolio-audit`](https://github.com/wan-huiyan/skill-portfolio-audit) | that's *quality*, not existence |
-| Which repo should a skill *live in*? | `skill-portfolio-repo-placement-scan` | that's *placement*, not existence |
+| Which repo should a skill *live in*? | `skill-portfolio-repo-placement-scan` (not published) | that's *placement*, not existence |
 | Which skills are *unused / dormant*? | [`ecosystem-audit`](https://github.com/wan-huiyan/claude-ecosystem-hygiene) | that's *usage*, not existence |
-| How structurally good is *one* skill? | [`schliff`](https://github.com/wan-huiyan/schliff) | single-skill quality, not portfolio strategy |
+| How structurally good is *one* skill? | `schliff` | single-skill quality, not portfolio strategy |
 | Build or publish a *new* skill | `skill-creator` | creation, not audit |
 
 ## Quick Start
@@ -52,7 +62,9 @@ All trigger the same existence review — even without the word "existence".
 
 ## Installation
 
-**Claude Code (plugin install — recommended):**
+The commands below install this old, unmaintained copy.
+
+**Claude Code (plugin install):**
 ```bash
 claude plugin marketplace add wan-huiyan/skill-portfolio-existence-review
 claude plugin install skill-portfolio-existence-review@wan-huiyan-skill-portfolio-existence-review
@@ -60,7 +72,8 @@ claude plugin install skill-portfolio-existence-review@wan-huiyan-skill-portfoli
 
 **Claude Code (git clone):**
 ```bash
-git clone https://github.com/wan-huiyan/skill-portfolio-existence-review.git ~/.claude/skills/skill-portfolio-existence-review
+git clone --depth 1 https://github.com/wan-huiyan/skill-portfolio-existence-review.git /tmp/skill-portfolio-existence-review
+mkdir -p ~/.claude/skills && cp -R /tmp/skill-portfolio-existence-review/plugins/skill-portfolio-existence-review ~/.claude/skills/skill-portfolio-existence-review
 ```
 
 ## What you get
@@ -129,7 +142,7 @@ What this skill adds on top: the **existence axis** itself — the KEEP/CONSOLID
 ## Related skills
 
 - [`skill-portfolio-audit`](https://github.com/wan-huiyan/skill-portfolio-audit) — quality pass across many skills (READMEs, badges, factual errors) — and implements the fixes.
-- `skill-portfolio-repo-placement-scan` — which repo each skill should live in.
+- `skill-portfolio-repo-placement-scan` (not published) — which repo each skill should live in.
 - [`ecosystem-audit`](https://github.com/wan-huiyan/claude-ecosystem-hygiene) — HOT vs DORMANT usage of your installed skills.
 - `skill-creator` — build & publish a new skill.
 
